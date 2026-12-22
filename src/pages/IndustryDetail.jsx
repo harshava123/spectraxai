@@ -1,0 +1,120 @@
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { AlertTriangle, ArrowUpRight } from 'lucide-react';
+import { Button, Container, CTABand, Eyebrow, Reveal, SectionHeading } from '../components/ui';
+import usePageTitle from '../components/ui/usePageTitle';
+import { getIndustry, industries } from '../data/industries';
+import { getTechnology } from '../data/technologies';
+
+export default function IndustryDetail() {
+  const { slug } = useParams();
+  const industry = getIndustry(slug);
+  usePageTitle(industry?.name);
+
+  if (!industry) return <Navigate to="/industries" replace />;
+
+  const techs = industry.technologies.map(getTechnology).filter(Boolean);
+  const others = industries.filter((i) => i.slug !== industry.slug).slice(0, 6);
+
+  return (
+    <>
+      <section className="relative overflow-hidden pt-36 pb-20 sm:pt-44">
+        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+        <div className="absolute -top-40 left-1/4 h-80 w-[50rem] rounded-full bg-spectra-violet/20 blur-[120px]" />
+        <Container className="relative grid items-center gap-14 lg:grid-cols-[1.3fr_1fr]">
+          <Reveal>
+            <Link to="/industries" className="text-sm text-white/50 hover:text-white">
+              ← All industries
+            </Link>
+            <div className="mt-6">
+              <Eyebrow>Industries</Eyebrow>
+            </div>
+            <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-6xl">{industry.name}</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/65">{industry.summary}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Button to="/contact">Talk to an industry expert</Button>
+              <Button to="/clients" variant="secondary">
+                See client stories
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.15} className="relative mx-auto hidden aspect-square w-full max-w-sm lg:block">
+            <div className="absolute inset-0 animate-spectrum rounded-full bg-spectrum opacity-30 blur-3xl" />
+            <div className="absolute inset-10 rounded-full border border-white/10" />
+            <div className="absolute inset-20 rounded-full border border-white/10" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-32 w-32 items-center justify-center rounded-[2rem] border border-white/15 bg-ink-900/80 backdrop-blur">
+                <industry.icon className="h-14 w-14 text-white" strokeWidth={1.25} />
+              </span>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="py-16">
+        <Container className="grid gap-12 lg:grid-cols-2">
+          <SectionHeading eyebrow="Overview" title="The opportunity" text={industry.intro} />
+          <Reveal className="card p-8">
+            <h3 className="text-sm uppercase tracking-widest text-white/45">Challenges we solve</h3>
+            <ul className="mt-6 space-y-4">
+              {industry.challenges.map((c) => (
+                <li key={c} className="flex gap-3 text-white/80">
+                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-spectra-amber" />
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="border-y border-white/10 bg-ink-900/40 py-20">
+        <Container>
+          <SectionHeading eyebrow="Solutions" title={`How we help in ${industry.short}`} />
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {industry.solutions.map((s, i) => (
+              <Reveal key={s.title} delay={(i % 2) * 0.06} className="card p-7">
+                <span className="font-display text-sm text-spectrum">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/60">{s.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20">
+        <Container>
+          <SectionHeading eyebrow="Technologies" title="What we build with" />
+          <div className="mt-10 flex flex-wrap gap-3">
+            {techs.map((t) => (
+              <Link
+                key={t.slug}
+                to={`/technologies/${t.slug}`}
+                className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/80 transition-colors hover:border-white/25 hover:text-white"
+              >
+                <t.icon className="h-4 w-4 text-spectra-cyan" />
+                {t.name}
+                <ArrowUpRight className="h-3.5 w-3.5 text-white/40 group-hover:text-white" />
+              </Link>
+            ))}
+          </div>
+
+          <h3 className="mt-20 text-sm uppercase tracking-widest text-white/45">Other industries</h3>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {others.map((o) => (
+              <Link
+                key={o.slug}
+                to={`/industries/${o.slug}`}
+                className="rounded-full bg-white/[0.04] px-4 py-2 text-sm text-white/60 transition-colors hover:bg-white/[0.08] hover:text-white"
+              >
+                {o.name}
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <CTABand title={`Let’s transform ${industry.short} together.`} />
+    </>
+  );
+}

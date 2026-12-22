@@ -42,7 +42,7 @@ const createApplicationEmailTemplate = (data) => {
           box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         .header {
-          background: linear-gradient(135deg, #3b82f6 0%, #ef4444 100%);
+          background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #22d3ee 100%);
           color: white;
           padding: 20px;
           border-radius: 8px;
@@ -114,7 +114,7 @@ const createApplicationEmailTemplate = (data) => {
           ${data.hasFile ? '<div class="field"><div class="field-label">Resume/Portfolio</div><div class="field-value">📎 File attached</div></div>' : ''}
         </div>
         <div class="footer">
-          <p>This email was sent from the Nexus AI Careers Application Form</p>
+          <p>This email was sent from the SpectraXAI Careers Application Form</p>
           <p>Submitted on: ${new Date().toLocaleString()}</p>
         </div>
       </div>
@@ -177,8 +177,8 @@ export default async function handler(req, res) {
 
     // Email options
     const mailOptions = {
-      from: `"Nexus AI Careers" <${process.env.GMAIL_USER}>`,
-      to: process.env.MAIL_TO || 'careers@nexusaisol.com',
+      from: `"SpectraXAI Careers" <${process.env.GMAIL_USER}>`,
+      to: process.env.MAIL_TO || 'hello@spectraxai.com',
       subject: `New Career Application: ${role} - ${name}`,
       html: createApplicationEmailTemplate({
         name,

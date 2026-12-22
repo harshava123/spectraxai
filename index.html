@@ -4,11 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05050a" />
+    <meta name="description" content="SpectraXAI is an AI engineering company. We design, build and scale generative AI, data and cloud platforms — and the teams that run them." />
+    <meta property="og:title" content="SpectraXAI — Intelligence in full spectrum" />
+    <meta property="og:description" content="AI strategy, generative AI, data engineering, cloud platforms and talent — delivered by one team." />
+    <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>Nexus AI Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>SpectraXAI — Intelligence in full spectrum</title>
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'light') document.querySelector('meta[name=theme-color]').content = '#ffffff';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
