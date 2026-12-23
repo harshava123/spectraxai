@@ -130,7 +130,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/40 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>© 2020 {site.name}. All rights reserved.</p>
           <p className="font-display tracking-wide">{site.tagline}</p>
         </div>
       </Container>
