@@ -1,14 +1,14 @@
 import { CheckCircle2, AlertCircle, Paperclip } from 'lucide-react';
 
 export const inputClass =
-  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition focus:border-spectra-violet/70 focus:bg-white/[0.05] focus:ring-4 focus:ring-spectra-violet/15';
+  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition focus:border-spectra-blue/70 focus:bg-white/[0.05] focus:ring-4 focus:ring-spectra-blue/15';
 
 export function Field({ label, required, className = '', children }) {
   return (
     <label className={`block ${className}`}>
       <span className="mb-2 block text-xs font-medium uppercase tracking-wider text-white/55">
         {label}
-        {required && <span className="text-spectra-pink"> *</span>}
+        {required && <span className="text-spectra-cyan"> *</span>}
       </span>
       {children}
     </label>
@@ -40,7 +40,7 @@ export function FormStatus({ status }) {
     <p
       role="status"
       className={`flex items-start gap-2 rounded-xl border px-4 py-3 text-sm ${
-        ok ? 'border-spectra-green/30 bg-spectra-green/10 text-spectra-green' : 'border-spectra-pink/30 bg-spectra-pink/10 text-spectra-pink'
+        ok ? 'border-spectra-green/30 bg-spectra-green/10 text-spectra-green' : 'border-spectra-red/30 bg-spectra-red/10 text-spectra-red'
       }`}
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" />

@@ -2,7 +2,7 @@ import { Container, CTABand, PageHero, Reveal } from '../components/ui';
 import TopicCard from '../components/ui/TopicCard';
 import usePageTitle from '../components/ui/usePageTitle';
 import { technologies } from '../data/technologies';
-import aurora from '../assets/images/aurora.webp';
+import { pageHeroes } from '../data/media';
 
 export default function Technologies() {
   usePageTitle('Technologies');
@@ -13,7 +13,7 @@ export default function Technologies() {
         title="Every layer of the stack,"
         highlight="in full spectrum."
         text="From generative AI to cloud, data, enterprise platforms and quality engineering — our specialists build, staff and teach the technologies that power modern business."
-        image={aurora}
+        image={pageHeroes.technologies}
       />
 
       <section className="pb-12">

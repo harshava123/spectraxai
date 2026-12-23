@@ -24,7 +24,7 @@ export default function Footer() {
 
   return (
     <footer className="relative border-t border-white/10 bg-ink-950">
-      <div className="absolute inset-x-0 top-0 h-px bg-spectrum opacity-60" />
+      <div className="absolute inset-x-0 top-0 h-px bg-spectrum opacity-70" />
       <Container className="py-16">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           <div>
@@ -45,10 +45,12 @@ export default function Footer() {
               )}
               {site.offices.map((o) => (
                 <li key={o.city} className="text-white/55">
-                  <span className="block font-medium text-white/80">
-                    {o.city}, {o.country}
-                  </span>
-                  {o.address}
+                  <a href={o.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-white">
+                    <span className="block font-medium text-white/80">
+                      {o.city}, {o.country}
+                    </span>
+                    {o.address}
+                  </a>
                 </li>
               ))}
             </ul>

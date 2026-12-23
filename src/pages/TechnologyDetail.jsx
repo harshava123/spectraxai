@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Check, GraduationCap, Layers, Users } from 'lucide-react';
-import { Button, Container, CTABand, Eyebrow, Reveal, SectionHeading } from '../components/ui';
+import { Button, Container, CTABand, DetailHero, Reveal, SectionHeading } from '../components/ui';
 import usePageTitle from '../components/ui/usePageTitle';
 import { getTechnology, technologies } from '../data/technologies';
 import { industries } from '../data/industries';
@@ -23,38 +23,25 @@ export default function TechnologyDetail() {
 
   return (
     <>
-      <section className="relative overflow-hidden pt-36 pb-20 sm:pt-44">
-        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-        <div className="absolute -top-40 right-1/4 h-80 w-[50rem] rounded-full bg-spectra-cyan/15 blur-[120px]" />
-        <Container className="relative grid items-center gap-14 lg:grid-cols-[1.3fr_1fr]">
-          <Reveal>
-            <Link to="/technologies" className="text-sm text-white/50 hover:text-white">
-              ← All technologies
-            </Link>
-            <div className="mt-6">
-              <Eyebrow>Technologies</Eyebrow>
-            </div>
-            <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-6xl">{tech.name}</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/65">{tech.summary}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button to="/contact">Start a project</Button>
-              <Button to="/services/training" variant="secondary">
-                Explore training
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal delay={0.15} className="relative mx-auto hidden aspect-square w-full max-w-sm lg:block">
-            <div className="absolute inset-0 animate-spectrum rounded-full bg-spectrum opacity-30 blur-3xl" />
-            <div className="absolute inset-10 rounded-full border border-white/10" />
-            <div className="absolute inset-20 rounded-full border border-white/10" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-32 w-32 items-center justify-center rounded-[2rem] border border-white/15 bg-ink-900/80 backdrop-blur">
-                <tech.icon className="h-14 w-14 text-white" strokeWidth={1.25} />
-              </span>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <DetailHero
+        backTo="/technologies"
+        backLabel="All technologies"
+        eyebrow="Technologies"
+        title={tech.name}
+        text={tech.summary}
+        image={tech.image}
+        actions={
+          <>
+            <Button to="/contact">Start a project</Button>
+            <Button to="/services/training" variant="secondary">
+              Explore training
+            </Button>
+          </>
+        }
+        visual={
+          <img src={tech.image} alt="" className="aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
+        }
+      />
 
       <section className="py-16">
         <Container className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">
@@ -92,7 +79,7 @@ export default function TechnologyDetail() {
             {ways.map((w, i) => (
               <Reveal key={w.title} delay={i * 0.06}>
                 <Link to={w.to} className="card group block h-full p-7 transition-colors hover:border-white/20">
-                  <w.icon className="h-6 w-6 text-spectra-violet" />
+                  <w.icon className="h-6 w-6 text-spectra-blue" />
                   <h3 className="mt-5 text-xl font-semibold">{w.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/60">{w.text}</p>
                 </Link>

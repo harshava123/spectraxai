@@ -1,10 +1,10 @@
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { Button, Container, PageHero, Reveal } from '../components/ui';
 import usePageTitle from '../components/ui/usePageTitle';
 import { Field, FileField, FormStatus, inputClass } from '../components/forms/Fields';
 import useFormSubmit from '../components/forms/useFormSubmit';
 import { site } from '../config/site';
-import aurora from '../assets/images/aurora.webp';
+import { pageHeroes } from '../data/media';
 
 const topics = [
   'Consulting',
@@ -26,6 +26,7 @@ const nextSteps = [
 export default function Contact() {
   usePageTitle('Contact');
   const { status, handleSubmit } = useFormSubmit('/contact', 'Thank you! Your message is on its way — we’ll be in touch shortly.');
+  const office = site.offices[0];
 
   return (
     <>
@@ -33,11 +34,11 @@ export default function Contact() {
         eyebrow="Contact"
         title="Let’s talk about"
         highlight="what you’re building."
-        text="Share a little about your goals and we’ll connect you with the right people at SpectraXAI."
-        image={aurora}
+        text="Share a little about your goals and we’ll connect you with the right people at SpectraX AI."
+        image={pageHeroes.contact}
       />
 
-      <section className="pb-28">
+      <section className="pb-16">
         <Container className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <Reveal className="card p-6 sm:p-10">
             <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
@@ -102,17 +103,17 @@ export default function Contact() {
                   <Clock className="h-5 w-5 shrink-0 text-spectra-cyan" />
                   <span className="text-white/70">{site.responseTime}</span>
                 </li>
-                {site.offices.map((o) => (
-                  <li key={o.city} className="flex gap-3">
+                {office && (
+                  <li className="flex gap-3">
                     <MapPin className="h-5 w-5 shrink-0 text-spectra-cyan" />
-                    <span className="text-white/70">
+                    <a href={office.mapsUrl} target="_blank" rel="noreferrer" className="text-white/70 hover:text-white">
                       <span className="block font-medium text-white">
-                        {o.city}, {o.country}
+                        {office.city}, {office.country}
                       </span>
-                      {o.address}
-                    </span>
+                      {office.address}
+                    </a>
                   </li>
-                ))}
+                )}
               </ul>
             </Reveal>
 
@@ -132,6 +133,42 @@ export default function Contact() {
           </div>
         </Container>
       </section>
+
+      {office && (
+        <section className="pb-28">
+          <Container>
+            <Reveal>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">Location</p>
+              <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Visit our Charlotte office</h2>
+              <p className="mt-3 max-w-2xl text-white/60">
+                {office.address}, {office.country}. Open the map preview for directions.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.08} className="mt-8 overflow-hidden rounded-[1.75rem] border border-white/10">
+              <a href={office.mapsUrl} target="_blank" rel="noreferrer" className="group relative block" aria-label="Open SpectraX AI office location in Google Maps">
+                <iframe
+                  title="SpectraX AI office map preview"
+                  src={office.mapsEmbed}
+                  className="pointer-events-none h-[22rem] w-full border-0 sm:h-[26rem]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-5 py-4 text-sm font-semibold text-white">
+                  <span className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4" />
+                    {office.address}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[#1c1712]">
+                    Open in Maps
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </span>
+                </span>
+              </a>
+            </Reveal>
+          </Container>
+        </section>
+      )}
     </>
   );
 }

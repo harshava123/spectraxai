@@ -1,9 +1,7 @@
 import { Eye, Target } from 'lucide-react';
 import { Container, CTABand, PageHero, Reveal, SectionHeading } from '../components/ui';
 import usePageTitle from '../components/ui/usePageTitle';
-import team from '../assets/images/about-team.webp';
-import academy from '../assets/images/svc-academy.webp';
-import aurora from '../assets/images/aurora.webp';
+import { aiMedia, pageHeroes } from '../data/media';
 
 const values = [
   { title: 'Curiosity', text: 'We ask better questions before we write a line of code.' },
@@ -26,11 +24,11 @@ export default function About() {
   return (
     <>
       <PageHero
-        eyebrow="About SpectraXAI"
-        title="We split complexity into"
-        highlight="clear, usable light."
-        text="Like a prism turns a single beam into a spectrum, we turn tangled data and ambitious ideas into AI systems that are clear, useful and built to last."
-        image={aurora}
+        eyebrow="About SpectraX AI"
+        title="We turn ambitious AI ideas into"
+        highlight="systems that ship."
+        text="SpectraX AI brings strategists, designers, data scientists and engineers together to build generative AI, agents and platforms that are clear, useful and production-ready."
+        image={pageHeroes.about}
       />
 
       <section className="py-24">
@@ -38,11 +36,11 @@ export default function About() {
           <SectionHeading
             eyebrow="Our story"
             title="Founded by builders who were tired of AI that never shipped."
-            text="SpectraXAI brings strategists, designers, data scientists and cloud engineers into one team. We started with a simple belief: AI should earn its place in production by delivering measurable value — safely, transparently and fast. Today we help organisations of every size go from first idea to scaled, governed AI, and we grow the talent needed to keep it running."
+            text="SpectraX AI brings strategists, designers, data scientists and cloud engineers into one team. We started with a simple belief: AI should earn its place in production by delivering measurable value — safely, transparently and fast. Today we help organisations of every size go from first idea to scaled, governed AI, and we grow the talent needed to keep it running."
           />
           <Reveal className="relative">
             <div className="absolute -inset-4 rounded-[2rem] bg-spectrum opacity-20 blur-2xl" />
-            <img src={team} alt="SpectraXAI team at work" className="relative aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
+            <img src={aiMedia.team} alt="SpectraX AI team at work" className="relative aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
           </Reveal>
         </Container>
       </section>
@@ -54,7 +52,7 @@ export default function About() {
             { icon: Eye, label: 'Vision', text: 'A world where every team can see its data in full spectrum and act on it with confidence.' },
           ].map((m, i) => (
             <Reveal key={m.label} delay={i * 0.1} className="card relative overflow-hidden p-10">
-              <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-spectra-violet/20 blur-3xl" />
+              <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-spectra-blue/20 blur-3xl" />
               <m.icon className="relative h-7 w-7 text-spectra-cyan" />
               <h3 className="relative mt-6 text-sm uppercase tracking-widest text-white/50">{m.label}</h3>
               <p className="relative mt-3 font-display text-2xl leading-snug text-white sm:text-3xl">{m.text}</p>
@@ -81,13 +79,13 @@ export default function About() {
       <section className="border-y border-white/10 bg-ink-900/40 py-24">
         <Container className="grid items-center gap-16 lg:grid-cols-2">
           <Reveal className="order-2 lg:order-1">
-            <img src={academy} alt="SpectraX Academy session" loading="lazy" className="aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
+            <img src={aiMedia.academy} alt="SpectraX Academy session" loading="lazy" className="aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
           </Reveal>
           <div className="order-1 lg:order-2">
             <SectionHeading eyebrow="How we operate" title="Principles that shape every engagement." />
             <dl className="mt-10 space-y-6">
               {principles.map(([title, text], i) => (
-                <Reveal key={title} delay={i * 0.06} className="border-l-2 border-spectra-violet/60 pl-5">
+                <Reveal key={title} delay={i * 0.06} className="border-l-2 border-spectra-blue/60 pl-5">
                   <dt className="text-lg font-semibold text-white">{title}</dt>
                   <dd className="mt-1 text-sm text-white/55">{text}</dd>
                 </Reveal>

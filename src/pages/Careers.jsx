@@ -6,7 +6,7 @@ import { Field, FileField, FormStatus, inputClass } from '../components/forms/Fi
 import useFormSubmit from '../components/forms/useFormSubmit';
 import { generalRole, openRoles } from '../data/jobs';
 import { site } from '../config/site';
-import careers from '../assets/images/careers.webp';
+import { pageHeroes } from '../data/media';
 
 const perks = [
   { icon: Sparkles, title: 'Frontier work', text: 'Build with the latest models and platforms on problems that matter.' },
@@ -38,18 +38,18 @@ export default function Careers() {
         title="Do the best work of your career"
         highlight="in full spectrum."
         text="Join a team of engineers, designers and strategists who ship AI that matters — and who care about growing together."
-        image={careers}
+        image={pageHeroes.careers}
       >
         <Button href="#roles">View open roles</Button>
       </PageHero>
 
       <section className="py-20">
         <Container>
-          <SectionHeading eyebrow="Life at SpectraXAI" title="Why people join — and stay." />
+          <SectionHeading eyebrow="Life at SpectraX AI" title="Why people join — and stay." />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {perks.map((p, i) => (
               <Reveal key={p.title} delay={(i % 3) * 0.06} className="card p-7">
-                <p.icon className="h-6 w-6 text-spectra-violet" />
+                <p.icon className="h-6 w-6 text-spectra-blue" />
                 <h3 className="mt-5 text-lg font-semibold">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/55">{p.text}</p>
               </Reveal>
@@ -111,7 +111,7 @@ export default function Careers() {
                   ))}
                 </select>
               </Field>
-              <Field label="Why SpectraXAI?" className="sm:col-span-2">
+              <Field label="Why SpectraX AI?" className="sm:col-span-2">
                 <textarea name="message" rows={4} className={inputClass} placeholder="A few lines about your experience and what excites you…" />
               </Field>
               <div className="sm:col-span-2">

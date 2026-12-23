@@ -114,7 +114,7 @@ const createApplicationEmailTemplate = (data) => {
           ${data.hasFile ? '<div class="field"><div class="field-label">Resume/Portfolio</div><div class="field-value">📎 File attached</div></div>' : ''}
         </div>
         <div class="footer">
-          <p>This email was sent from the SpectraXAI Careers Application Form</p>
+          <p>This email was sent from the SpectraX AI Careers Application Form</p>
           <p>Submitted on: ${new Date().toLocaleString()}</p>
         </div>
       </div>
@@ -177,8 +177,8 @@ export default async function handler(req, res) {
 
     // Email options
     const mailOptions = {
-      from: `"SpectraXAI Careers" <${process.env.GMAIL_USER}>`,
-      to: process.env.MAIL_TO || 'hello@spectraxai.com',
+      from: `"SpectraX AI Careers" <${process.env.GMAIL_USER}>`,
+      to: process.env.MAIL_TO || 'hr@spectraxai.com',
       subject: `New Career Application: ${role} - ${name}`,
       html: createApplicationEmailTemplate({
         name,

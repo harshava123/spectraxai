@@ -5,6 +5,7 @@ import retail from '../assets/images/work-retail.webp';
 export const caseStudies = [
   {
     slug: 'clinical-intelligence',
+    industrySlug: 'healthcare-life-sciences',
     sector: 'Healthcare',
     title: 'Clinical document intelligence',
     image: health,
@@ -19,6 +20,7 @@ export const caseStudies = [
   },
   {
     slug: 'fraud-signals',
+    industrySlug: 'banking-financial',
     sector: 'Financial Services',
     title: 'Real-time fraud signals',
     image: finance,
@@ -33,6 +35,7 @@ export const caseStudies = [
   },
   {
     slug: 'demand-forecasting',
+    industrySlug: 'retail-ecommerce',
     sector: 'Retail',
     title: 'Demand forecasting at scale',
     image: retail,

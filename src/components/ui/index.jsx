@@ -31,7 +31,7 @@ export function SectionHeading({ eyebrow, title, text, align = 'left', className
 
 const buttonStyles = {
   primary:
-    'bg-white text-ink-950 hover:bg-white/90 shadow-[0_0_40px_-8px_rgba(139,92,246,0.6)] light:shadow-[0_8px_30px_-8px_rgba(124,58,237,0.45)]',
+    'bg-spectra-blue text-snow hover:bg-spectra-blue/90 shadow-[0_0_40px_-8px_rgba(1,102,244,0.65)] light:shadow-[0_8px_30px_-8px_rgba(1,102,244,0.45)]',
   secondary: 'border border-white/15 bg-white/[0.03] text-white hover:border-white/30 hover:bg-white/[0.06]',
 };
 
@@ -65,24 +65,59 @@ export function Reveal({ children, delay = 0, className = '', as = 'div' }) {
 
 export function PageHero({ eyebrow, title, highlight, text, image, children }) {
   return (
-    <section className="relative overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28">
+    <section className="hero-surface relative mx-3 mt-2 min-h-[58vh] overflow-hidden rounded-[1.75rem] pt-16 pb-16 sm:mx-5 sm:min-h-[64vh] sm:pt-20 sm:pb-20">
       {image && (
         <>
-          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink-950/70 via-ink-950/80 to-ink-950" />
+          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink-950/58 via-ink-950/28 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-ink-950/12" />
         </>
       )}
-      <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <div className="absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-spectra-violet/20 blur-[120px]" />
+      <div className="absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
       <Container className="relative">
         <Reveal className="max-w-4xl">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
             {title} {highlight && <span className="text-spectrum animate-spectrum">{highlight}</span>}
           </h1>
-          {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/65">{text}</p>}
+          {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">{text}</p>}
           {children && <div className="mt-10">{children}</div>}
         </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+export function DetailHero({ backTo, backLabel, eyebrow, title, text, image, actions, visual }) {
+  return (
+    <section className="hero-surface relative mx-3 mt-2 min-h-[58vh] overflow-hidden rounded-[1.75rem] pt-16 pb-16 sm:mx-5 sm:pt-20">
+      {image && (
+        <>
+          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink-950/58 via-ink-950/28 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-ink-950/12" />
+        </>
+      )}
+      <div className="absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+        <Reveal>
+          {backTo && (
+            <Link to={backTo} className="text-sm text-white/50 hover:text-white">
+              ← {backLabel}
+            </Link>
+          )}
+          <div className="mt-6">
+            <Eyebrow>{eyebrow}</Eyebrow>
+          </div>
+          <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-6xl">{title}</h1>
+          {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">{text}</p>}
+          {actions && <div className="mt-10 flex flex-col gap-3 sm:flex-row">{actions}</div>}
+        </Reveal>
+        {visual && (
+          <Reveal delay={0.15} className="relative hidden lg:block">
+            {visual}
+          </Reveal>
+        )}
       </Container>
     </section>
   );
@@ -96,7 +131,7 @@ export function CTABand({
     <section className="py-24">
       <Container>
         <Reveal className="relative overflow-hidden rounded-[2rem] border border-white/10 px-6 py-16 text-center sm:px-16 sm:py-20">
-          <div className="absolute inset-0 bg-gradient-to-br from-spectra-violet/30 via-ink-900 to-spectra-cyan/20" />
+          <div className="absolute inset-0 bg-gradient-to-br from-spectra-blue/35 via-ink-900 to-spectra-cyan/20" />
           <div className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="text-3xl font-semibold sm:text-5xl">{title}</h2>

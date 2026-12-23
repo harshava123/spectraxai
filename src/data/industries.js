@@ -12,6 +12,18 @@ import {
   Zap,
   Fuel,
 } from 'lucide-react';
+import banking from '../assets/images/ind-banking.webp';
+import insurance from '../assets/images/ind-insurance.webp';
+import healthcare from '../assets/images/ind-healthcare.webp';
+import retail from '../assets/images/ind-retail.webp';
+import manufacturing from '../assets/images/ind-manufacturing.webp';
+import telecom from '../assets/images/ind-telecom.webp';
+import energy from '../assets/images/ind-energy.webp';
+import oilgas from '../assets/images/ind-oilgas.webp';
+import logistics from '../assets/images/ind-logistics.webp';
+import travel from '../assets/images/ind-travel.webp';
+import education from '../assets/images/ind-education.webp';
+import government from '../assets/images/ind-government.webp';
 
 export const industries = [
   {
@@ -19,6 +31,7 @@ export const industries = [
     name: 'Banking & Financial Services',
     short: 'Banking & Financial',
     icon: Landmark,
+    image: banking,
     summary: 'Smarter risk, compliance and customer experiences across retail, commercial and investment banking.',
     intro:
       'Banks and financial institutions are under pressure to personalise every interaction, fight increasingly sophisticated fraud and meet ever-changing regulation — all while modernising decades-old core systems. We help them do all three without compromising security.',
@@ -40,6 +53,7 @@ export const industries = [
     name: 'Insurance',
     short: 'Insurance',
     icon: ShieldCheck,
+    image: insurance,
     summary: 'Faster claims, sharper underwriting and policyholder experiences that build loyalty.',
     intro:
       'Insurers sit on vast amounts of data yet still rely on manual review for claims and underwriting. We bring AI into the core of the value chain so decisions are faster, fairer and fully auditable.',
@@ -61,6 +75,7 @@ export const industries = [
     name: 'Healthcare & Life Sciences',
     short: 'Healthcare & Life Sciences',
     icon: HeartPulse,
+    image: healthcare,
     summary: 'Safer, faster care and research with AI that respects privacy and regulation.',
     intro:
       'From hospitals to pharmaceutical research, healthcare organisations need technology that reduces administrative burden and accelerates discovery — while protecting sensitive patient data at every step.',
@@ -82,6 +97,7 @@ export const industries = [
     name: 'Retail & E-Commerce',
     short: 'Retail & E-Commerce',
     icon: ShoppingBag,
+    image: retail,
     summary: 'Personalised journeys and leaner operations from shelf to doorstep.',
     intro:
       'Shoppers expect relevance in every channel, while margins demand ruthless efficiency in inventory and fulfilment. We help retailers and e-commerce brands use data and AI to win on both fronts.',
@@ -103,6 +119,7 @@ export const industries = [
     name: 'Manufacturing & Automotive',
     short: 'Manufacturing & Automotive',
     icon: Car,
+    image: manufacturing,
     summary: 'Connected factories and vehicles that predict problems before they stop the line.',
     intro:
       'Manufacturers and automotive companies are turning machines, vehicles and supply chains into data sources. We connect, analyse and act on that data to raise quality, uptime and efficiency.',
@@ -124,6 +141,7 @@ export const industries = [
     name: 'Telecom & Media',
     short: 'Telecom & Media',
     icon: RadioTower,
+    image: telecom,
     summary: 'Network intelligence and content experiences built for massive scale.',
     intro:
       'Telecom operators and media companies serve millions of customers in real time. We help them run smarter networks, reduce churn and create content experiences that keep audiences engaged.',
@@ -145,6 +163,7 @@ export const industries = [
     name: 'Energy & Utilities',
     short: 'Energy & Utilities',
     icon: Zap,
+    image: energy,
     summary: 'Data-driven grids and assets for a cleaner, more reliable energy future.',
     intro:
       'The energy transition is reshaping how power is generated, distributed and consumed. We help utilities and energy providers forecast demand, maintain assets and engage customers with data and AI.',
@@ -166,6 +185,7 @@ export const industries = [
     name: 'Oil & Gas',
     short: 'Oil & Gas',
     icon: Fuel,
+    image: oilgas,
     summary: 'Safer operations, optimised production and digital oilfields.',
     intro:
       'Oil and gas operators run complex, high-risk assets in remote locations. We help them use sensor data, analytics and AI to improve safety, reduce downtime and optimise production.',
@@ -187,6 +207,7 @@ export const industries = [
     name: 'Logistics & Transportation',
     short: 'Logistics & Transportation',
     icon: Truck,
+    image: logistics,
     summary: 'Real-time visibility and optimisation across fleets, warehouses and networks.',
     intro:
       'Logistics and transportation businesses win on speed, reliability and cost. We help them see every shipment, optimise every route and automate warehouse operations.',
@@ -208,6 +229,7 @@ export const industries = [
     name: 'Travel & Hospitality',
     short: 'Travel & Hospitality',
     icon: Plane,
+    image: travel,
     summary: 'Memorable guest experiences and smarter revenue management.',
     intro:
       'Airlines, hotels and travel brands compete on experience. We help them personalise every touchpoint, price dynamically and run operations more efficiently.',
@@ -229,6 +251,7 @@ export const industries = [
     name: 'Education',
     short: 'Education',
     icon: GraduationCap,
+    image: education,
     summary: 'Personalised learning and efficient institutions powered by data and AI.',
     intro:
       'Schools, universities and ed-tech providers are reinventing how people learn. We build platforms and AI tools that personalise learning and free educators to focus on students.',
@@ -250,6 +273,7 @@ export const industries = [
     name: 'Government & Public Sector',
     short: 'Government',
     icon: Building2,
+    image: government,
     summary: 'Secure, accessible digital services that citizens trust.',
     intro:
       'Public-sector organisations must deliver better services with limited budgets and the highest standards of security, transparency and accessibility. We help them modernise responsibly.',

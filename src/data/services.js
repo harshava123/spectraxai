@@ -1,8 +1,8 @@
 import { Compass, GraduationCap, Layers, Plane, Users } from 'lucide-react';
-import consulting from '../assets/images/svc-strategy.webp';
-import staffing from '../assets/images/svc-talent.webp';
-import training from '../assets/images/svc-academy.webp';
-import itSolutions from '../assets/images/svc-genai.webp';
+import consulting from '../assets/images/svc-consulting.webp';
+import staffing from '../assets/images/svc-staffing.webp';
+import training from '../assets/images/svc-training.webp';
+import itSolutions from '../assets/images/svc-itsolutions.webp';
 import visa from '../assets/images/svc-visa.webp';
 
 export const services = [
@@ -12,7 +12,7 @@ export const services = [
     short: 'Consulting',
     icon: Compass,
     image: consulting,
-    accent: 'from-spectra-violet to-spectra-blue',
+    accent: 'from-spectra-blue to-spectra-cyan',
     summary:
       'Find the AI and technology bets worth making. We map opportunities to value, assess readiness and build a roadmap your board and your engineers both believe in.',
     intro:
@@ -38,7 +38,7 @@ export const services = [
     short: 'Staffing',
     icon: Users,
     image: staffing,
-    accent: 'from-spectra-pink to-spectra-violet',
+    accent: 'from-spectra-cyan to-spectra-blue',
     summary:
       'Vetted AI, data, cloud and software engineers on demand — contract, contract-to-hire or permanent — screened by people who do the work.',
     intro:
@@ -64,7 +64,7 @@ export const services = [
     short: 'Training',
     icon: GraduationCap,
     image: training,
-    accent: 'from-spectra-amber to-spectra-pink',
+    accent: 'from-spectra-blue to-spectra-navy',
     summary:
       'Hands-on, project-based programmes in AI, data, cloud and modern software — for career starters, working professionals and enterprise teams.',
     intro:
@@ -90,7 +90,7 @@ export const services = [
     short: 'IT Solutions',
     icon: Layers,
     image: itSolutions,
-    accent: 'from-spectra-cyan to-spectra-blue',
+    accent: 'from-spectra-cyan to-spectra-navy',
     summary:
       'Generative AI, data platforms, cloud and custom software — designed, built and run by one cross-functional team.',
     intro:
@@ -116,9 +116,9 @@ export const services = [
     short: 'Visa Sponsorship',
     icon: Plane,
     image: visa,
-    accent: 'from-spectra-blue to-spectra-green',
+    accent: 'from-spectra-navy to-spectra-blue',
     summary:
-      'Sponsorship and mobility support that helps skilled technology professionals build their careers with SpectraXAI — wherever they are.',
+      'Sponsorship and mobility support that helps skilled technology professionals build their careers with SpectraX AI — wherever they are.',
     intro:
       'Talent is global. We support eligible professionals through work-authorisation and sponsorship processes in partnership with experienced immigration counsel, so they can focus on doing great work while we handle the paperwork with them.',
     capabilities: [

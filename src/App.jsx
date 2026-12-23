@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
+import SectionMotion from './components/motion/SectionMotion';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -28,7 +29,8 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Header />
-      <main>
+      <SectionMotion />
+      <main className="pt-[5.5rem] sm:pt-[6.25rem]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

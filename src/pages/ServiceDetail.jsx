@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { Button, Container, CTABand, Eyebrow, Reveal, SectionHeading } from '../components/ui';
+import { Button, Container, CTABand, DetailHero, Reveal, SectionHeading } from '../components/ui';
 import usePageTitle from '../components/ui/usePageTitle';
 import { getService, legacyServiceSlugs, services } from '../data/services';
 
@@ -18,32 +18,28 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <section className="relative overflow-hidden pt-36 pb-20 sm:pt-44">
-        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-        <div className={`absolute -top-40 left-1/4 h-80 w-[50rem] rounded-full bg-gradient-to-r ${service.accent} opacity-20 blur-[120px]`} />
-        <Container className="relative grid items-center gap-14 lg:grid-cols-2">
-          <Reveal>
-            <Link to="/services" className="text-sm text-white/50 hover:text-white">
-              ← All services
-            </Link>
-            <div className="mt-6">
-              <Eyebrow>{service.short}</Eyebrow>
-            </div>
-            <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-6xl">{service.title}</h1>
-            <p className="mt-6 text-lg leading-relaxed text-white/65">{service.summary}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button to="/contact">Talk to an expert</Button>
-              <Button to="/clients" variant="secondary">
-                See client stories
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal delay={0.15} className="relative">
+      <DetailHero
+        backTo="/services"
+        backLabel="All services"
+        eyebrow={service.short}
+        title={service.title}
+        text={service.summary}
+        image={service.image}
+        actions={
+          <>
+            <Button to="/contact">Talk to an expert</Button>
+            <Button to="/clients" variant="secondary">
+              See client stories
+            </Button>
+          </>
+        }
+        visual={
+          <>
             <div className={`absolute -inset-4 rounded-[2rem] bg-gradient-to-br ${service.accent} opacity-25 blur-2xl`} />
             <img src={service.image} alt="" className="relative aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
-          </Reveal>
-        </Container>
-      </section>
+          </>
+        }
+      />
 
       <section className="py-20">
         <Container className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">

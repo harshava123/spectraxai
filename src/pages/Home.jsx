@@ -5,9 +5,9 @@ import usePageTitle from '../components/ui/usePageTitle';
 import { services } from '../data/services';
 import { industries } from '../data/industries';
 import { caseStudies } from '../data/work';
+import { aiMedia } from '../data/media';
 import TopicCard from '../components/ui/TopicCard';
 import Hero from '../components/home/Hero';
-import team from '../assets/images/about-team.webp';
 
 const platforms = [
   'OpenAI', 'Anthropic', 'Google Gemini', 'Meta Llama', 'AWS', 'Microsoft Azure', 'Google Cloud',
@@ -15,17 +15,35 @@ const platforms = [
 ];
 
 const pillars = [
-  { icon: Rocket, title: 'Ship, then scale', text: 'Every engagement starts with a working pilot on real data — so decisions are based on evidence, not slides.' },
+  { icon: Rocket, title: 'Ship, then scale', text: 'Every engagement starts with a working AI pilot on real data — so decisions are based on evidence, not slides.' },
   { icon: ShieldCheck, title: 'Responsible by default', text: 'Evaluation, guardrails, privacy and audit trails are part of the build, not an afterthought.' },
   { icon: Puzzle, title: 'One team, full spectrum', text: 'Strategists, designers, data, AI and cloud engineers work as a single squad with one owner.' },
   { icon: Users, title: 'We leave you stronger', text: 'Documentation, handover and hands-on training mean your team can run what we build.' },
 ];
 
 const steps = [
-  { title: 'Discover', text: 'Workshops, data audit and value sizing to choose the right problem.', time: 'Week 1–2' },
-  { title: 'Prototype', text: 'A working pilot on your data with clear success metrics and evals.', time: 'Week 3–6' },
-  { title: 'Build', text: 'Harden for production: security, integration, monitoring and UX.', time: 'Week 7–14' },
+  { title: 'Discover', text: 'Workshops, data audit and value sizing to choose the right AI problem.', time: 'Week 1–2' },
+  { title: 'Prototype', text: 'A working generative AI or ML pilot on your data with clear success metrics and evals.', time: 'Week 3–6' },
+  { title: 'Build', text: 'Harden for production: security, integration, monitoring, guardrails and UX.', time: 'Week 7–14' },
   { title: 'Scale', text: 'Roll out, measure impact, optimise cost and transfer ownership.', time: 'Ongoing' },
+];
+
+const aiCapabilities = [
+  {
+    image: aiMedia.rag,
+    title: 'Grounded copilots',
+    text: 'Retrieval-augmented assistants that answer from your documents, policies and systems — with citations your teams can trust.',
+  },
+  {
+    image: aiMedia.agents,
+    title: 'AI agents',
+    text: 'Tool-using agents that complete multi-step work across apps, with permissions, human review and full audit trails.',
+  },
+  {
+    image: aiMedia.eval,
+    title: 'Evaluation & guardrails',
+    text: 'Quality suites, safety filters and live monitoring so every model stays accurate, secure and accountable after launch.',
+  },
 ];
 
 function PlatformMarquee() {
@@ -41,6 +59,41 @@ function PlatformMarquee() {
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+function AICapabilities() {
+  return (
+    <section className="py-28">
+      <Container>
+        <SectionHeading
+          eyebrow="AI capabilities"
+          title="From first prompt to production intelligence."
+          text="We build the generative AI systems companies actually run: grounded copilots, autonomous agents and the evaluation layer that keeps them safe."
+        />
+        <div className="mt-16 grid gap-6 lg:grid-cols-3">
+          {aiCapabilities.map((item, i) => (
+            <Reveal key={item.title} delay={i * 0.08}>
+              <article className="card group h-full overflow-hidden">
+                <div className="relative h-52 overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/55">{item.text}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
     </section>
   );
 }
@@ -76,7 +129,7 @@ function ServicesGrid() {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/65 via-transparent to-transparent" />
                   <span className={`absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${s.accent}`}>
                     <s.icon className="h-5 w-5 text-snow" />
                   </span>
@@ -97,7 +150,7 @@ function ServicesGrid() {
               to="/contact"
               className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-[1.25rem] border border-white/10 p-6"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-spectra-violet/40 via-ink-900 to-spectra-cyan/30 transition-opacity duration-500 group-hover:opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-br from-spectra-blue/45 via-ink-900 to-spectra-cyan/30 transition-opacity duration-500 group-hover:opacity-80" />
               <div className="absolute inset-0 bg-grid opacity-50" />
               <div className="relative">
                 <h3 className="text-2xl font-semibold">Not sure where to start?</h3>
@@ -120,11 +173,11 @@ function ServicesGrid() {
 function WhyUs() {
   return (
     <section className="relative overflow-hidden py-28">
-      <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-spectra-cyan/10 blur-[120px]" />
+      <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-spectra-blue/15 blur-[120px]" />
       <Container className="relative grid items-center gap-16 lg:grid-cols-2">
         <Reveal className="relative">
           <div className="absolute -inset-4 rounded-[2rem] bg-spectrum opacity-20 blur-2xl" />
-          <img src={team} alt="SpectraXAI engineers reviewing a model" loading="lazy" className="relative aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
+          <img src={aiMedia.team} alt="SpectraX AI engineers reviewing a model" loading="lazy" className="relative aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
           <div className="card absolute -bottom-6 -right-2 hidden max-w-xs bg-ink-900/90 p-5 backdrop-blur sm:block lg:-right-8">
             <div className="flex items-center gap-3">
               <Gauge className="h-5 w-5 text-spectra-cyan" />
@@ -135,14 +188,14 @@ function WhyUs() {
         </Reveal>
         <div>
           <SectionHeading
-            eyebrow="Why SpectraXAI"
+            eyebrow="Why SpectraX AI"
             title="AI that survives contact with the real world."
             text="We are engineers first. That means fewer decks, more working software — and systems your team can trust and own."
           />
           <div className="mt-12 grid gap-8 sm:grid-cols-2">
             {pillars.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08}>
-                <p.icon className="h-6 w-6 text-spectra-violet" />
+                <p.icon className="h-6 w-6 text-spectra-blue" />
                 <h3 className="mt-4 text-lg font-semibold">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/55">{p.text}</p>
               </Reveal>
@@ -165,7 +218,7 @@ function Process() {
           text="A clear, time-boxed path that de-risks AI investment at every step."
         />
         <div className="relative mt-20 grid gap-6 md:grid-cols-4">
-          <div className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-spectra-violet via-spectra-cyan to-spectra-pink opacity-50 md:block" />
+          <div className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-spectra-navy via-spectra-blue to-spectra-cyan opacity-70 md:block" />
           {steps.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.1} className="relative">
               <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-ink-950 font-display text-lg font-semibold text-white">
@@ -210,11 +263,11 @@ function FeaturedWork() {
   return (
     <section className="pb-12">
       <Container>
-        <SectionHeading eyebrow="Client success" title="What full-spectrum AI looks like in practice." />
+        <SectionHeading eyebrow="Client success" title="What production AI looks like in practice." />
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {caseStudies.map((c, i) => (
             <Reveal key={c.slug} delay={i * 0.08}>
-              <Link to={`/clients#${c.slug}`} className="group block">
+              <Link to={`/industries/${c.industrySlug}`} className="group block">
                 <div className="overflow-hidden rounded-[1.25rem] border border-white/10">
                   <img src={c.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
@@ -236,6 +289,7 @@ export default function Home() {
     <>
       <Hero />
       <PlatformMarquee />
+      <AICapabilities />
       <ServicesGrid />
       <WhyUs />
       <Process />

@@ -2,7 +2,7 @@ import { Check } from 'lucide-react';
 import { Button, Container, CTABand, PageHero, Reveal, SectionHeading } from '../components/ui';
 import usePageTitle from '../components/ui/usePageTitle';
 import { services } from '../data/services';
-import aurora from '../assets/images/aurora.webp';
+import { pageHeroes } from '../data/media';
 
 const models = [
   {
@@ -35,7 +35,7 @@ export default function Services() {
         title="Everything you need to take AI"
         highlight="from idea to impact."
         text="Strategy, engineering and talent under one roof — so nothing gets lost between the plan and production."
-        image={aurora}
+        image={pageHeroes.services}
       />
 
       <section className="pb-12">
@@ -93,7 +93,7 @@ export default function Services() {
                     <ul className="mt-8 space-y-3">
                       {m.points.map((p) => (
                         <li key={p} className="flex gap-2 text-sm text-white/75">
-                          <Check className="h-4 w-4 shrink-0 text-spectra-violet" />
+                          <Check className="h-4 w-4 shrink-0 text-spectra-blue" />
                           {p}
                         </li>
                       ))}

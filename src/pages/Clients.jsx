@@ -1,72 +1,100 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Check } from 'lucide-react';
-import { Container, CTABand, PageHero, Reveal } from '../components/ui';
+import { useMemo, useState } from 'react';
+import { Container, Reveal } from '../components/ui';
 import usePageTitle from '../components/ui/usePageTitle';
-import { caseStudies } from '../data/work';
-import aurora from '../assets/images/aurora.webp';
+import { allClients, clientCategories, clientsByCategory } from '../data/clients';
+
+const categoryTitles = {
+  technology: 'Technology',
+  consulting: 'Consulting',
+  financial: 'Financial',
+  healthcare: 'Healthcare',
+  retail: 'Retail',
+  other: 'Others',
+};
+
+function ClientCard({ client, delay = 0 }) {
+  return (
+    <Reveal delay={delay}>
+      <article className="flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-[#ece7df] bg-[#ffffff] shadow-[0_10px_30px_-22px_rgba(40,28,12,0.45)] transition-transform hover:-translate-y-1">
+        <div className={`flex h-28 items-center justify-center bg-gradient-to-br px-5 sm:h-32 ${client.color}`}>
+          <img
+            src={client.logo}
+            alt={`${client.name} logo`}
+            loading="lazy"
+            className="max-h-16 w-auto max-w-full object-contain sm:max-h-[4.5rem]"
+          />
+        </div>
+        <div className="flex flex-1 items-center justify-center px-3 py-4 text-center">
+          <p className="text-sm font-semibold leading-snug text-[#1c1712] sm:text-base">{client.name}</p>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+function ClientGrid({ items }) {
+  return (
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {items.map((client, i) => (
+        <ClientCard key={client.name} client={client} delay={(i % 4) * 0.05} />
+      ))}
+    </div>
+  );
+}
 
 export default function Clients() {
   usePageTitle('Clients');
-  const { hash } = useLocation();
+  const [activeCategory, setActiveCategory] = useState('all');
 
-  useEffect(() => {
-    if (hash) document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [hash]);
+  const visibleCategories = useMemo(() => {
+    if (activeCategory === 'all') return Object.keys(clientsByCategory);
+    return [activeCategory];
+  }, [activeCategory]);
 
   return (
-    <>
-      <PageHero
-        eyebrow="Clients"
-        title="Real problems."
-        highlight="Production AI."
-        text="How we help clients across industries — from generative AI assistants to real-time ML platforms and the teams that run them."
-        image={aurora}
-      />
+    <div className="clients-page">
+      <section className="clients-dots relative overflow-hidden pb-16 pt-10 sm:pb-20 sm:pt-14">
+        <Container>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h1 className="text-4xl font-semibold text-[#1c1712] sm:text-5xl">Our Valued Clients</h1>
+            <p className="mt-4 text-base text-[#5c5348] sm:text-lg">
+              Organisations across technology, consulting, finance, healthcare, retail and other industries trust SpectraX AI to design, build and run production systems.
+            </p>
+            <p className="mt-3 text-sm font-medium text-[#6b6156]">{allClients.length} client organisations</p>
+          </Reveal>
 
-      <section className="pb-12">
-        <Container className="space-y-24">
-          {caseStudies.map((c, i) => (
-            <article key={c.slug} id={c.slug} className="grid scroll-mt-28 items-center gap-12 lg:grid-cols-2">
-              <Reveal className={i % 2 ? 'lg:order-2' : ''}>
-                <img src={c.image} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="text-xs uppercase tracking-widest text-spectra-cyan">{c.sector}</p>
-                <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">{c.title}</h2>
-                <p className="mt-4 text-lg leading-relaxed text-white/65">{c.summary}</p>
-                <dl className="mt-8 space-y-5 text-sm">
-                  <div>
-                    <dt className="font-semibold text-white">The challenge</dt>
-                    <dd className="mt-1 leading-relaxed text-white/55">{c.challenge}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-semibold text-white">Our approach</dt>
-                    <dd className="mt-1 leading-relaxed text-white/55">{c.approach}</dd>
-                  </div>
-                </dl>
-                <ul className="mt-8 grid gap-2 sm:grid-cols-3">
-                  {c.outcomes.map((o) => (
-                    <li key={o} className="card flex gap-2 p-4 text-sm text-white/80">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-spectra-green" />
-                      {o}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {c.stack.map((t) => (
-                    <span key={t} className="rounded-full bg-white/[0.05] px-3 py-1 text-xs text-white/55">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
-            </article>
-          ))}
+          <div className="mt-10 flex flex-wrap justify-center gap-2 sm:gap-3">
+            {clientCategories.map((category) => {
+              const active = activeCategory === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setActiveCategory(category.id)}
+                  className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${
+                    active
+                      ? 'bg-[#0166f4] text-[#ffffff] shadow-[0_10px_24px_-12px_rgba(1,102,244,0.7)]'
+                      : 'border border-[#e4ddd2] bg-[#ffffff] text-[#1c1712] hover:border-[#0166f4]/40 hover:text-[#0166f4]'
+                  }`}
+                >
+                  {category.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-12 space-y-14">
+            {visibleCategories.map((categoryId) => (
+              <div key={categoryId} id={categoryId} className="scroll-mt-32">
+                <Reveal className="mb-6">
+                  <h2 className="text-2xl font-semibold text-[#1c1712] sm:text-3xl">{categoryTitles[categoryId]}</h2>
+                </Reveal>
+                <ClientGrid items={clientsByCategory[categoryId]} />
+              </div>
+            ))}
+          </div>
         </Container>
       </section>
-
-      <CTABand title="Your project could be next." />
-    </>
+    </div>
   );
 }

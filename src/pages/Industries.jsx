@@ -2,7 +2,7 @@ import { Container, CTABand, PageHero, Reveal } from '../components/ui';
 import TopicCard from '../components/ui/TopicCard';
 import usePageTitle from '../components/ui/usePageTitle';
 import { industries } from '../data/industries';
-import aurora from '../assets/images/aurora.webp';
+import { pageHeroes } from '../data/media';
 
 export default function Industries() {
   usePageTitle('Industries');
@@ -13,7 +13,7 @@ export default function Industries() {
         title="Deep domain context,"
         highlight="applied AI."
         text="We combine sector knowledge with modern AI, data and cloud engineering to solve the problems that matter most in your industry."
-        image={aurora}
+        image={pageHeroes.industries}
       />
 
       <section className="pb-12">

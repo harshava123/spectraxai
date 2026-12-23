@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import Logo from '../brand/Logo';
-import { Button } from '../ui';
-import ThemeToggle from '../ui/ThemeToggle';
 import { navigation } from '../../config/site';
 import { services } from '../../data/services';
 import { industries } from '../../data/industries';
@@ -34,38 +32,52 @@ function Dropdown({ menu, path }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.2 }}
-      className={`absolute left-1/2 top-full -translate-x-1/2 pt-4 ${detailed ? 'w-[26rem]' : 'w-[34rem]'}`}
+      className={`absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 ${detailed ? 'w-[26rem]' : 'w-[34rem]'}`}
     >
-      <div className="rounded-2xl border border-white/10 bg-ink-900/95 p-3 shadow-2xl backdrop-blur-xl">
+      <div className="site-header-dropdown rounded-3xl p-3">
         <div className={`grid gap-1 ${detailed ? '' : 'grid-cols-2'}`}>
           {items.map(({ name, text, icon: Icon, path: to }) => (
             <Link
               key={to}
               to={to}
-              className={`group flex gap-3 rounded-xl transition-colors hover:bg-white/[0.05] ${detailed ? 'p-3' : 'items-center px-3 py-2.5'}`}
+              className={`site-header-link group flex gap-3 rounded-2xl ${detailed ? 'p-3' : 'items-center px-3 py-2.5'}`}
             >
               <span
-                className={`flex shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] ${
+                className={`flex shrink-0 items-center justify-center rounded-xl border border-black/10 bg-white ${
                   detailed ? 'mt-0.5 h-9 w-9' : 'h-8 w-8'
                 }`}
               >
-                <Icon className="h-4 w-4 text-white/80 group-hover:text-white" />
+                <Icon className="h-4 w-4 text-[#111111]" />
               </span>
               <span>
-                <span className="block text-sm font-semibold text-white/90 group-hover:text-white">{name}</span>
-                {text && <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-white/50">{text}</span>}
+                <span className="block text-sm font-semibold text-[#111111]">{name}</span>
+                {text && <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-[#374151]">{text}</span>}
               </span>
             </Link>
           ))}
         </div>
         <Link
           to={path}
-          className="mt-2 flex items-center justify-between border-t border-white/10 px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-widest text-white/50 hover:text-white"
+          className="site-header-link mt-2 flex items-center justify-between rounded-2xl border-t border-black/10 px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-widest text-[#111111]"
         >
           {allLabel} <span aria-hidden="true">→</span>
         </Link>
       </div>
     </motion.div>
+  );
+}
+
+function HeaderCta({ className = '' }) {
+  return (
+    <Link
+      to="/contact"
+      className={`group inline-flex items-center gap-2 rounded-full bg-[#1c1712] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] ${className}`}
+    >
+      Get Started
+      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1c1712]">
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </Link>
   );
 }
 
@@ -77,7 +89,7 @@ export default function Header() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -93,18 +105,18 @@ export default function Header() {
   }, [mobileOpen]);
 
   const linkClass = ({ isActive }) =>
-    `flex items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm ${
-      isActive ? 'text-white' : 'text-white/60 hover:text-white'
+    `site-header-link flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-medium xl:px-3 xl:text-sm ${
+      isActive ? 'is-active' : ''
     }`;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || mobileOpen ? 'border-b border-white/10 bg-ink-950/80 backdrop-blur-xl' : 'border-b border-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-6 xl:px-8">
-        <Logo />
+    <header className="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div
+        className={`site-header-glass pointer-events-auto mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-2 rounded-full px-3 transition-all duration-300 sm:px-4 ${
+          scrolled ? 'is-scrolled' : ''
+        }`}
+      >
+        <Logo onLight />
 
         <nav className="hidden items-center lg:flex" aria-label="Main">
           {navigation.map((item) =>
@@ -130,19 +142,16 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           <div className="hidden lg:block">
-            <Button to="/contact" className="!px-5 !py-2.5">
-              Get Started
-            </Button>
+            <HeaderCta />
           </div>
           <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white lg:hidden"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-[#111111] hover:bg-white hover:text-black lg:hidden"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
@@ -150,54 +159,52 @@ export default function Header() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'calc(100dvh - 4.5rem)' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-y-auto border-t border-white/10 bg-ink-950 lg:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="site-header-dropdown pointer-events-auto mx-auto mt-3 max-h-[calc(100dvh-6.5rem)] max-w-7xl overflow-y-auto rounded-[1.75rem] px-5 py-6 lg:hidden"
             aria-label="Mobile"
           >
-            <div className="px-5 py-6">
-              {navigation.map((item) =>
-                item.menu ? (
-                  <div key={item.path}>
-                    <button
-                      type="button"
-                      onClick={() => setMobileSection((s) => (s === item.menu ? null : item.menu))}
-                      className="flex w-full items-center justify-between py-3 font-display text-2xl font-medium text-white"
-                      aria-expanded={mobileSection === item.menu}
-                    >
-                      {item.name}
-                      <ChevronDown className={`h-5 w-5 transition-transform ${mobileSection === item.menu ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileSection === item.menu && (
-                      <div className="mb-3 grid gap-1 border-l border-white/10 pl-4">
-                        <Link to={item.path} className="py-1.5 text-sm font-semibold text-white/80">
-                          {menus[item.menu].allLabel}
-                        </Link>
-                        {menus[item.menu].items.map((sub) => (
-                          <Link key={sub.path} to={sub.path} className="py-1.5 text-sm text-white/60">
-                            {sub.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    end={item.path === '/'}
-                    className="block py-3 font-display text-2xl font-medium text-white"
+            {navigation.map((item) =>
+              item.menu ? (
+                <div key={item.path}>
+                  <button
+                    type="button"
+                    onClick={() => setMobileSection((s) => (s === item.menu ? null : item.menu))}
+                    className="site-header-link flex w-full items-center justify-between rounded-2xl px-3 py-3 font-display text-2xl font-medium"
+                    aria-expanded={mobileSection === item.menu}
                   >
                     {item.name}
-                  </NavLink>
-                )
-              )}
-              <div className="pt-6">
-                <Button to="/contact" className="w-full">
-                  Get Started
-                </Button>
-              </div>
+                    <ChevronDown className={`h-5 w-5 transition-transform ${mobileSection === item.menu ? 'rotate-180' : ''}`} />
+                  </button>
+                  {mobileSection === item.menu && (
+                    <div className="mb-3 grid gap-1 border-l border-black/10 pl-4">
+                      <Link to={item.path} className="site-header-link rounded-xl px-3 py-1.5 text-sm font-semibold">
+                        {menus[item.menu].allLabel}
+                      </Link>
+                      {menus[item.menu].items.map((sub) => (
+                        <Link key={sub.path} to={sub.path} className="site-header-link rounded-xl px-3 py-1.5 text-sm">
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === '/'}
+                  className={({ isActive }) =>
+                    `site-header-link block rounded-2xl px-3 py-3 font-display text-2xl font-medium ${isActive ? 'is-active' : ''}`
+                  }
+                >
+                  {item.name}
+                </NavLink>
+              )
+            )}
+            <div className="pt-6">
+              <HeaderCta className="w-full justify-between" />
             </div>
           </motion.nav>
         )}
