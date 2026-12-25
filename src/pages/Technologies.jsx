@@ -16,8 +16,8 @@ export default function Technologies() {
         image={pageHeroes.technologies}
       />
 
-      <section className="pb-12">
-        <Container className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="pb-10 sm:pb-12">
+        <Container className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {technologies.map((t, i) => (
             <Reveal key={t.slug} delay={(i % 3) * 0.06}>
               <TopicCard to={`/technologies/${t.slug}`} icon={t.icon} title={t.name} text={t.summary} />

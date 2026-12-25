@@ -31,8 +31,8 @@ export default function About() {
         image={pageHeroes.about}
       />
 
-      <section className="py-24">
-        <Container className="grid items-center gap-16 lg:grid-cols-2">
+      <section className="py-16 sm:py-20 lg:py-24">
+        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeading
             eyebrow="Our story"
             title="Founded by builders who were tired of AI that never shipped."
@@ -40,7 +40,7 @@ export default function About() {
           />
           <Reveal className="relative">
             <div className="absolute -inset-4 rounded-[2rem] bg-spectrum opacity-20 blur-2xl" />
-            <img src={aiMedia.team} alt="SpectraX AI team at work" className="relative aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
+            <img src={aiMedia.team} alt="SpectraX AI team at work" className="relative aspect-[4/3] w-full rounded-[1.25rem] border border-white/10 object-cover sm:rounded-[1.5rem]" />
           </Reveal>
         </Container>
       </section>
@@ -51,24 +51,24 @@ export default function About() {
             { icon: Target, label: 'Mission', text: 'Make advanced AI practical, responsible and accessible for every organisation — not just the tech giants.' },
             { icon: Eye, label: 'Vision', text: 'A world where every team can see its data in full spectrum and act on it with confidence.' },
           ].map((m, i) => (
-            <Reveal key={m.label} delay={i * 0.1} className="card relative overflow-hidden p-10">
+            <Reveal key={m.label} delay={i * 0.1} className="card relative overflow-hidden p-6 sm:p-10">
               <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-spectra-blue/20 blur-3xl" />
               <m.icon className="relative h-7 w-7 text-spectra-cyan" />
               <h3 className="relative mt-6 text-sm uppercase tracking-widest text-white/50">{m.label}</h3>
-              <p className="relative mt-3 font-display text-2xl leading-snug text-white sm:text-3xl">{m.text}</p>
+              <p className="relative mt-3 font-display text-xl leading-snug text-white sm:text-2xl lg:text-3xl">{m.text}</p>
             </Reveal>
           ))}
         </Container>
       </section>
 
-      <section className="py-24">
+      <section className="py-16 sm:py-20 lg:py-24">
         <Container>
           <SectionHeading align="center" eyebrow="Values" title="What we stand for." />
-          <div className="mt-16 grid gap-px overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-px overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/10 sm:mt-16 sm:grid-cols-2 sm:rounded-[1.5rem] lg:grid-cols-3">
             {values.map((v, i) => (
-              <Reveal key={v.title} delay={(i % 3) * 0.06} className="bg-ink-950 p-8">
+              <Reveal key={v.title} delay={(i % 3) * 0.06} className="bg-ink-950 p-6 sm:p-8">
                 <span className="font-display text-sm text-white/35">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-3 text-2xl font-semibold">{v.title}</h3>
+                <h3 className="mt-3 text-xl font-semibold sm:text-2xl">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/55">{v.text}</p>
               </Reveal>
             ))}
@@ -76,10 +76,10 @@ export default function About() {
         </Container>
       </section>
 
-      <section className="border-y border-white/10 bg-ink-900/40 py-24">
-        <Container className="grid items-center gap-16 lg:grid-cols-2">
+      <section className="border-y border-white/10 bg-ink-900/40 py-16 sm:py-20 lg:py-24">
+        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal className="order-2 lg:order-1">
-            <img src={aiMedia.academy} alt="SpectraX Academy session" loading="lazy" className="aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 object-cover" />
+            <img src={aiMedia.academy} alt="SpectraX Academy session" loading="lazy" className="aspect-[4/3] w-full rounded-[1.25rem] border border-white/10 object-cover sm:rounded-[1.5rem]" />
           </Reveal>
           <div className="order-1 lg:order-2">
             <SectionHeading eyebrow="How we operate" title="Principles that shape every engagement." />

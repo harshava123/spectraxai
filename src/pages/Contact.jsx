@@ -38,9 +38,9 @@ export default function Contact() {
         image={pageHeroes.contact}
       />
 
-      <section className="pb-16">
-        <Container className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal className="card p-6 sm:p-10">
+      <section className="pb-12 sm:pb-16">
+        <Container className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+          <Reveal className="card p-5 sm:p-8 lg:p-10">
             <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
               <Field label="Full name" required>
                 <input name="name" required autoComplete="name" className={inputClass} placeholder="Jane Doe" />
@@ -82,12 +82,12 @@ export default function Contact() {
           </Reveal>
 
           <div className="space-y-6">
-            <Reveal delay={0.1} className="card p-8">
+            <Reveal delay={0.1} className="card p-5 sm:p-8">
               <h2 className="text-xl font-semibold">Reach us directly</h2>
               <ul className="mt-6 space-y-5 text-sm">
                 <li className="flex gap-3">
                   <Mail className="h-5 w-5 shrink-0 text-spectra-cyan" />
-                  <a href={`mailto:${site.email}`} className="text-white/80 hover:text-white">
+                  <a href={`mailto:${site.email}`} className="break-all text-white/80 hover:text-white">
                     {site.email}
                   </a>
                 </li>
@@ -117,7 +117,7 @@ export default function Contact() {
               </ul>
             </Reveal>
 
-            <Reveal delay={0.2} className="card p-8">
+            <Reveal delay={0.2} className="card p-5 sm:p-8">
               <h2 className="text-xl font-semibold">What happens next</h2>
               <ol className="mt-6 space-y-5">
                 {nextSteps.map((s, i) => (
@@ -135,31 +135,31 @@ export default function Contact() {
       </section>
 
       {office && (
-        <section className="pb-28">
+        <section className="pb-16 sm:pb-24 lg:pb-28">
           <Container>
             <Reveal>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">Location</p>
-              <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Visit our Charlotte office</h2>
+              <h2 className="mt-3 text-2xl font-semibold sm:text-4xl">Visit our Charlotte office</h2>
               <p className="mt-3 max-w-2xl text-white/60">
                 {office.address}, {office.country}. Open the map preview for directions.
               </p>
             </Reveal>
 
-            <Reveal delay={0.08} className="mt-8 overflow-hidden rounded-[1.75rem] border border-white/10">
+            <Reveal delay={0.08} className="mt-8 overflow-hidden rounded-[1.25rem] border border-white/10 sm:rounded-[1.75rem]">
               <a href={office.mapsUrl} target="_blank" rel="noreferrer" className="group relative block" aria-label="Open SpectraX AI office location in Google Maps">
                 <iframe
                   title="SpectraX AI office map preview"
                   src={office.mapsEmbed}
-                  className="pointer-events-none h-[22rem] w-full border-0 sm:h-[26rem]"
+                  className="pointer-events-none h-[16rem] w-full border-0 sm:h-[22rem] lg:h-[26rem]"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-5 py-4 text-sm font-semibold text-white">
-                  <span className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4" />
-                    {office.address}
+                <span className="absolute inset-x-0 bottom-0 flex flex-col gap-3 bg-gradient-to-t from-black/75 to-transparent px-4 py-4 text-sm font-semibold text-white sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                  <span className="flex min-w-0 items-start gap-2 sm:items-center">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0" />
+                    <span className="leading-snug">{office.address}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[#1c1712]">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[#1c1712]">
                     Open in Maps
                     <ExternalLink className="h-3.5 w-3.5" />
                   </span>

@@ -43,12 +43,12 @@ export default function Careers() {
         <Button href="#roles">View open roles</Button>
       </PageHero>
 
-      <section className="py-20">
+      <section className="py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="Life at SpectraX AI" title="Why people join — and stay." />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
             {perks.map((p, i) => (
-              <Reveal key={p.title} delay={(i % 3) * 0.06} className="card p-7">
+              <Reveal key={p.title} delay={(i % 3) * 0.06} className="card p-5 sm:p-7">
                 <p.icon className="h-6 w-6 text-spectra-blue" />
                 <h3 className="mt-5 text-lg font-semibold">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/55">{p.text}</p>
@@ -58,7 +58,7 @@ export default function Careers() {
         </Container>
       </section>
 
-      <section id="roles" className="scroll-mt-24 border-y border-white/10 bg-ink-900/40 py-24">
+      <section id="roles" className="scroll-mt-28 border-y border-white/10 bg-ink-900/40 py-16 sm:py-24">
         <Container>
           <SectionHeading
             eyebrow="Open roles"
@@ -67,10 +67,10 @@ export default function Careers() {
           />
           <div className="mt-12 divide-y divide-white/10 overflow-hidden rounded-[1.25rem] border border-white/10">
             {openRoles.map((job) => (
-              <Reveal key={job.title} className="flex flex-col gap-4 bg-ink-950/60 p-6 transition-colors hover:bg-white/[0.03] sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <Reveal key={job.title} className="flex flex-col gap-4 bg-ink-950/60 p-5 transition-colors hover:bg-white/[0.03] sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <div>
                   <p className="text-xs uppercase tracking-widest text-spectra-cyan">{job.team}</p>
-                  <h3 className="mt-1.5 text-xl font-semibold">{job.title}</h3>
+                  <h3 className="mt-1.5 text-lg font-semibold sm:text-xl">{job.title}</h3>
                   <p className="mt-1.5 text-sm text-white/55">{job.summary}</p>
                   <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/45">
                     <span className="flex items-center gap-1">
@@ -79,7 +79,7 @@ export default function Careers() {
                     <span>{job.type}</span>
                   </p>
                 </div>
-                <Button variant="secondary" onClick={() => applyFor(job.title)} className="shrink-0">
+                <Button variant="secondary" onClick={() => applyFor(job.title)} className="w-full shrink-0 sm:w-auto">
                   Apply
                 </Button>
               </Reveal>
@@ -88,10 +88,10 @@ export default function Careers() {
         </Container>
       </section>
 
-      <section id="apply" className="scroll-mt-24 py-24">
+      <section id="apply" className="scroll-mt-28 py-16 sm:py-24">
         <Container className="max-w-3xl">
           <SectionHeading align="center" eyebrow="Apply" title="Tell us about you." />
-          <Reveal className="card mt-12 p-6 sm:p-10">
+          <Reveal className="card mt-10 p-5 sm:mt-12 sm:p-10">
             <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
               <Field label="Full name" required>
                 <input name="name" required autoComplete="name" className={inputClass} />

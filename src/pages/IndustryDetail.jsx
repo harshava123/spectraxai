@@ -37,10 +37,10 @@ export default function IndustryDetail() {
         }
       />
 
-      <section className="py-16">
-        <Container className="grid gap-12 lg:grid-cols-2">
+      <section className="py-12 sm:py-16">
+        <Container className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <SectionHeading eyebrow="Overview" title="The opportunity" text={industry.intro} />
-          <Reveal className="card p-8">
+          <Reveal className="card p-5 sm:p-8">
             <h3 className="text-sm uppercase tracking-widest text-white/45">Challenges we solve</h3>
             <ul className="mt-6 space-y-4">
               {industry.challenges.map((c) => (
@@ -54,10 +54,10 @@ export default function IndustryDetail() {
         </Container>
       </section>
 
-      <section className="border-y border-white/10 bg-ink-900/40 py-20">
+      <section className="border-y border-white/10 bg-ink-900/40 py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="Solutions" title={`How we help in ${industry.short}`} />
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2">
             {industry.solutions.map((s, i) => (
               <Reveal key={s.title} delay={(i % 2) * 0.06} className="card p-7">
                 <span className="font-display text-sm text-spectrum">{String(i + 1).padStart(2, '0')}</span>
@@ -69,7 +69,7 @@ export default function IndustryDetail() {
         </Container>
       </section>
 
-      <section className="py-20">
+      <section className="py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="Technologies" title="What we build with" />
           <div className="mt-10 flex flex-wrap gap-3">
@@ -86,7 +86,7 @@ export default function IndustryDetail() {
             ))}
           </div>
 
-          <h3 className="mt-20 text-sm uppercase tracking-widest text-white/45">Other industries</h3>
+          <h3 className="mt-12 text-sm uppercase tracking-widest text-white/45 sm:mt-20">Other industries</h3>
           <div className="mt-5 flex flex-wrap gap-2">
             {others.map((o) => (
               <Link

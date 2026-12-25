@@ -41,8 +41,8 @@ export default function ServiceDetail() {
         }
       />
 
-      <section className="py-20">
-        <Container className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">
+      <section className="py-14 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <SectionHeading eyebrow="Overview" title="Why it matters" text={service.intro} />
           <div>
             <h3 className="text-sm uppercase tracking-widest text-white/45">Capabilities</h3>
@@ -58,13 +58,13 @@ export default function ServiceDetail() {
         </Container>
       </section>
 
-      <section className="border-y border-white/10 bg-ink-900/40 py-20">
+      <section className="border-y border-white/10 bg-ink-900/40 py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="What you get" title="Deliverables" />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
             {service.deliverables.map((d, i) => (
               <Reveal key={d} delay={i * 0.06}>
-                <span className="font-display text-4xl font-semibold text-spectrum">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-3xl font-semibold text-spectrum sm:text-4xl">{String(i + 1).padStart(2, '0')}</span>
                 <p className="mt-3 text-base leading-relaxed text-white/80">{d}</p>
               </Reveal>
             ))}
@@ -72,10 +72,10 @@ export default function ServiceDetail() {
         </Container>
       </section>
 
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading eyebrow="Explore more" title="Related services" />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
             {related.map((s) => (
               <Link key={s.slug} to={`/services/${s.slug}`} className="card group p-6 transition-colors hover:border-white/20">
                 <s.icon className="h-6 w-6 text-white/80" />

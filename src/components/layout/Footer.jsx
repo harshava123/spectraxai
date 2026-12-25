@@ -25,15 +25,15 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-white/10 bg-ink-950">
       <div className="absolute inset-x-0 top-0 h-px bg-spectrum opacity-70" />
-      <Container className="py-16">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
+      <Container className="py-12 sm:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-3 xl:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">{site.description}</p>
             <ul className="mt-6 space-y-3 text-sm">
               <li>
-                <a href={`mailto:${site.email}`} className="flex items-center gap-2 text-white/65 hover:text-white">
-                  <Mail className="h-4 w-4" /> {site.email}
+                <a href={`mailto:${site.email}`} className="flex items-center gap-2 break-all text-white/65 hover:text-white">
+                  <Mail className="h-4 w-4 shrink-0" /> {site.email}
                 </a>
               </li>
               {site.phone && (
@@ -129,7 +129,7 @@ export default function Footer() {
 
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/40 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/40 sm:mt-16 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <p className="font-display tracking-wide">{site.tagline}</p>
         </div>

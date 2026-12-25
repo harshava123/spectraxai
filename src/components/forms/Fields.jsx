@@ -18,13 +18,13 @@ export function Field({ label, required, className = '', children }) {
 export function FileField({ label, name = 'file', accept, hint }) {
   return (
     <Field label={label}>
-      <span className={`${inputClass} flex cursor-pointer items-center gap-3 border-dashed`}>
+      <span className={`${inputClass} flex min-w-0 cursor-pointer items-center gap-3 overflow-hidden border-dashed`}>
         <Paperclip className="h-4 w-4 shrink-0 text-white/50" />
         <input
           type="file"
           name={name}
           accept={accept}
-          className="w-full text-sm text-white/60 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-white/10 file:px-3 file:py-1 file:text-xs file:text-white"
+          className="min-w-0 w-full max-w-full text-sm text-white/60 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-white/10 file:px-3 file:py-1 file:text-xs file:text-white"
         />
       </span>
       {hint && <span className="mt-1.5 block text-xs text-white/35">{hint}</span>}

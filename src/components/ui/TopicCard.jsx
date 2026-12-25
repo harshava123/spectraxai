@@ -5,7 +5,7 @@ export default function TopicCard({ to, icon: Icon, title, text }) {
   return (
     <Link
       to={to}
-      className="card group relative flex h-full flex-col overflow-hidden p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/20"
+      className="card group relative flex h-full flex-col overflow-hidden p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-7"
     >
       <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-spectra-blue/15 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
       <div className="relative flex items-start justify-between">

@@ -16,8 +16,8 @@ export default function Industries() {
         image={pageHeroes.industries}
       />
 
-      <section className="pb-12">
-        <Container className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="pb-10 sm:pb-12">
+        <Container className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {industries.map((ind, i) => (
             <Reveal key={ind.slug} delay={(i % 3) * 0.06}>
               <TopicCard to={`/industries/${ind.slug}`} icon={ind.icon} title={ind.name} text={ind.summary} />

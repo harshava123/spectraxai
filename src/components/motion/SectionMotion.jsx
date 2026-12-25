@@ -80,7 +80,7 @@ export default function SectionMotion() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setHosts([...document.querySelectorAll('main section')]);
+      setHosts([...document.querySelectorAll('main section:not(.hero-surface)')].filter((section) => !section.querySelector('.home-sticky-stage')));
     }, 40);
     return () => window.clearTimeout(timer);
   }, [pathname]);

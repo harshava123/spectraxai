@@ -30,7 +30,7 @@ export default function App() {
       <ScrollToTop />
       <Header />
       <SectionMotion />
-      <main className="pt-[5.5rem] sm:pt-[6.25rem]">
+      <main className="pt-[calc(5.5rem+env(safe-area-inset-top))] sm:pt-[calc(6.25rem+env(safe-area-inset-top))]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

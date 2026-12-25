@@ -43,8 +43,8 @@ export default function TechnologyDetail() {
         }
       />
 
-      <section className="py-16">
-        <Container className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">
+      <section className="py-12 sm:py-16">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow="Overview" title="What we deliver" text={tech.intro} />
             <Reveal className="mt-10">
@@ -72,10 +72,10 @@ export default function TechnologyDetail() {
         </Container>
       </section>
 
-      <section className="border-y border-white/10 bg-ink-900/40 py-20">
+      <section className="border-y border-white/10 bg-ink-900/40 py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="Work with us" title={`Three ways to put ${tech.short} to work`} />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
             {ways.map((w, i) => (
               <Reveal key={w.title} delay={i * 0.06}>
                 <Link to={w.to} className="card group block h-full p-7 transition-colors hover:border-white/20">
@@ -89,7 +89,7 @@ export default function TechnologyDetail() {
         </Container>
       </section>
 
-      <section className="py-20">
+      <section className="py-14 sm:py-20">
         <Container>
           {relatedIndustries.length > 0 && (
             <>

@@ -4,13 +4,13 @@ import { ArrowRight } from 'lucide-react';
 import { site } from '../../config/site';
 
 export function Container({ className = '', children }) {
-  return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
 
 export function Eyebrow({ children, className = '' }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-white/70 ${className}`}
+      className={`inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.14em] text-white/70 sm:text-xs sm:tracking-[0.18em] ${className}`}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-spectrum" />
       {children}
@@ -23,8 +23,8 @@ export function SectionHeading({ eyebrow, title, text, align = 'left', className
   return (
     <Reveal className={`${centered ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">{title}</h2>
-      {text && <p className="mt-5 text-base leading-relaxed text-white/60 sm:text-lg">{text}</p>}
+      <h2 className="mt-5 text-[1.7rem] font-semibold leading-tight sm:text-4xl lg:text-5xl">{title}</h2>
+      {text && <p className="mt-4 text-base leading-relaxed text-white/60 sm:mt-5 sm:text-lg">{text}</p>}
     </Reveal>
   );
 }
@@ -65,7 +65,7 @@ export function Reveal({ children, delay = 0, className = '', as = 'div' }) {
 
 export function PageHero({ eyebrow, title, highlight, text, image, children }) {
   return (
-    <section className="hero-surface relative mx-3 mt-2 min-h-[58vh] overflow-hidden rounded-[1.75rem] pt-16 pb-16 sm:mx-5 sm:min-h-[64vh] sm:pt-20 sm:pb-20">
+    <section className="hero-surface relative mx-3 mt-2 min-h-[52vh] overflow-hidden rounded-[1.35rem] pt-12 pb-12 sm:mx-5 sm:min-h-[60vh] sm:rounded-[1.75rem] sm:pt-20 sm:pb-20">
       {image && (
         <>
           <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -77,11 +77,11 @@ export function PageHero({ eyebrow, title, highlight, text, image, children }) {
       <Container className="relative">
         <Reveal className="max-w-4xl">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 text-[2.05rem] font-semibold leading-[1.08] sm:mt-6 sm:text-5xl lg:text-6xl xl:text-7xl">
             {title} {highlight && <span className="text-spectrum animate-spectrum">{highlight}</span>}
           </h1>
-          {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">{text}</p>}
-          {children && <div className="mt-10">{children}</div>}
+          {text && <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:mt-6 sm:text-lg">{text}</p>}
+          {children && <div className="mt-8 sm:mt-10">{children}</div>}
         </Reveal>
       </Container>
     </section>
@@ -90,7 +90,7 @@ export function PageHero({ eyebrow, title, highlight, text, image, children }) {
 
 export function DetailHero({ backTo, backLabel, eyebrow, title, text, image, actions, visual }) {
   return (
-    <section className="hero-surface relative mx-3 mt-2 min-h-[58vh] overflow-hidden rounded-[1.75rem] pt-16 pb-16 sm:mx-5 sm:pt-20">
+    <section className="hero-surface relative mx-3 mt-2 min-h-[52vh] overflow-hidden rounded-[1.35rem] pt-12 pb-12 sm:mx-5 sm:rounded-[1.75rem] sm:pt-20 sm:pb-16">
       {image && (
         <>
           <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -99,7 +99,7 @@ export function DetailHero({ backTo, backLabel, eyebrow, title, text, image, act
         </>
       )}
       <div className="absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+      <Container className="relative grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <Reveal>
           {backTo && (
             <Link to={backTo} className="text-sm text-white/50 hover:text-white">
@@ -109,12 +109,12 @@ export function DetailHero({ backTo, backLabel, eyebrow, title, text, image, act
           <div className="mt-6">
             <Eyebrow>{eyebrow}</Eyebrow>
           </div>
-          <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-6xl">{title}</h1>
-          {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">{text}</p>}
-          {actions && <div className="mt-10 flex flex-col gap-3 sm:flex-row">{actions}</div>}
+          <h1 className="mt-5 text-[2.05rem] font-semibold leading-[1.08] sm:mt-6 sm:text-5xl lg:text-6xl">{title}</h1>
+          {text && <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:mt-6 sm:text-lg">{text}</p>}
+          {actions && <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">{actions}</div>}
         </Reveal>
         {visual && (
-          <Reveal delay={0.15} className="relative hidden lg:block">
+          <Reveal delay={0.15} className="relative hidden md:block">
             {visual}
           </Reveal>
         )}
@@ -128,17 +128,17 @@ export function CTABand({
   text = 'Tell us what you are building. We will come back with a plan, a team and a pilot you can launch in weeks.',
 }) {
   return (
-    <section className="py-24">
+    <section className="py-16 sm:py-20 lg:py-24">
       <Container>
-        <Reveal className="relative overflow-hidden rounded-[2rem] border border-white/10 px-6 py-16 text-center sm:px-16 sm:py-20">
+        <Reveal className="relative overflow-hidden rounded-[1.5rem] border border-white/10 px-5 py-12 text-center sm:rounded-[2rem] sm:px-12 sm:py-16 lg:px-16 lg:py-20">
           <div className="absolute inset-0 bg-gradient-to-br from-spectra-blue/35 via-ink-900 to-spectra-cyan/20" />
           <div className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-2xl">
-            <h2 className="text-3xl font-semibold sm:text-5xl">{title}</h2>
-            <p className="mt-5 text-lg text-white/65">{text}</p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button to="/contact">Start a project</Button>
-              <Button href={`mailto:${site.email}`} variant="secondary" arrow={false}>
+            <h2 className="text-[1.7rem] font-semibold sm:text-4xl lg:text-5xl">{title}</h2>
+            <p className="mt-4 text-base text-white/65 sm:mt-5 sm:text-lg">{text}</p>
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:items-center">
+              <Button to="/contact" className="w-full sm:w-auto">Start a project</Button>
+              <Button href={`mailto:${site.email}`} variant="secondary" arrow={false} className="w-full break-all sm:w-auto">
                 {site.email}
               </Button>
             </div>

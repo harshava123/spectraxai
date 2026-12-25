@@ -43,15 +43,15 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal key={s.slug}>
               <article className="card grid overflow-hidden lg:grid-cols-2">
-                <div className={`relative min-h-64 ${i % 2 ? 'lg:order-2' : ''}`}>
+                <div className={`relative min-h-48 sm:min-h-64 ${i % 2 ? 'lg:order-2' : ''}`}>
                   <img src={s.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                   <div className={`absolute inset-0 bg-gradient-to-br ${s.accent} opacity-10 mix-blend-screen`} />
                 </div>
-                <div className="p-8 sm:p-12">
+                <div className="p-5 sm:p-8 lg:p-12">
                   <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${s.accent}`}>
                     <s.icon className="h-5 w-5 text-snow" />
                   </span>
-                  <h2 className="mt-6 text-3xl font-semibold">{s.title}</h2>
+                  <h2 className="mt-5 text-2xl font-semibold sm:mt-6 sm:text-3xl">{s.title}</h2>
                   <p className="mt-4 leading-relaxed text-white/60">{s.summary}</p>
                   <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                     {s.capabilities.slice(0, 4).map((c) => (
@@ -61,7 +61,7 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <Button to={`/services/${s.slug}`} variant="secondary" className="mt-10">
+                  <Button to={`/services/${s.slug}`} variant="secondary" className="mt-8 w-full sm:mt-10 sm:w-auto">
                     Explore {s.short}
                   </Button>
                 </div>
@@ -71,7 +71,7 @@ export default function Services() {
         </Container>
       </section>
 
-      <section className="py-24">
+      <section className="py-16 sm:py-20 lg:py-24">
         <Container>
           <SectionHeading
             align="center"
@@ -79,13 +79,13 @@ export default function Services() {
             title="Work with us the way that suits you."
             text="Start small and expand, or bring us in for the long run. Every model comes with senior oversight and transparent reporting."
           />
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
             {models.map((m, i) => (
               <Reveal key={m.name} delay={i * 0.08}>
                 <div className={`h-full rounded-[1.25rem] p-px ${m.featured ? 'bg-spectrum' : 'bg-white/10'}`}>
-                  <div className="flex h-full flex-col rounded-[calc(1.25rem-1px)] bg-ink-900 p-8">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-2xl font-semibold">{m.name}</h3>
+                  <div className="flex h-full flex-col rounded-[calc(1.25rem-1px)] bg-ink-900 p-6 sm:p-8">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-xl font-semibold sm:text-2xl">{m.name}</h3>
                       {m.featured && <span className="rounded-full bg-white/10 px-3 py-1 text-xs text-white">Most popular</span>}
                     </div>
                     <p className="mt-1 text-sm text-spectra-cyan">{m.duration}</p>
